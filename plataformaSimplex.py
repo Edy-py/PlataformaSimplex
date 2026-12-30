@@ -1,4 +1,7 @@
-from funcoes_simplex import *
+import numpy as np
+import streamlit as st
+
+from funcoes_simplex import solve_automatico, solve_dual_simplex_step_by_step, solve_simplex_step_by_step
 
 # ==============================
 # CONFIGURAÇÕES DA PÁGINA
@@ -96,7 +99,7 @@ else:
 # Botão de Ação
 # ==============================
 st.markdown("---")
-if st.button("🚀 Resolver", use_container_width=True):
+if st.button("🚀 Resolver", width="stretch"):
     with st.spinner("Processando..."):
         try:
             # Validação básica de dimensões

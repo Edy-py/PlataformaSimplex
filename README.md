@@ -18,11 +18,13 @@ Aplicação web que resolve problemas de Programação Linear e mostra cada quad
 No modo automático, a escolha segue estas regras:
 
 1. Se houver igualdade, usa Big M.
-2. Se todas as restrições forem `≤` com lado direito não negativo, usa Primal Simplex.
-3. Se, após converter `≥` em `≤`, houver lado direito negativo e a linha de Z atender ao critério de otimalidade do código, usa Dual Simplex.
+2. Converte `≥` em `≤`. Se nenhum lado direito ficar negativo, usa Primal Simplex.
+3. Se algum lado direito ficar negativo e a linha Z já for ótima, usa Dual Simplex.
 4. Nos demais casos, usa Big M.
 
-Nos modos manuais, todas as restrições são tratadas como `≤`.
+Nos modos manuais, todas as restrições são tratadas como `≤`. Se o problema não atender à exigência do método escolhido, a aplicação avisa e usa Big M.
+
+No Big M, a parte multiplicada por M é calculada em separado, sem usar um número grande no lugar dela. Isso evita erros de arredondamento.
 
 ## Tecnologias
 
@@ -33,7 +35,7 @@ Python, Streamlit, NumPy, pandas
 ```bash
 git clone https://github.com/Edy-py/PlataformaSimplex.git
 cd PlataformaSimplex
-pip install streamlit numpy pandas
+pip install -r requirements.txt
 streamlit run plataformaSimplex.py
 ```
 
@@ -43,12 +45,22 @@ streamlit run plataformaSimplex.py
 |---|---|
 | `plataformaSimplex.py` | Interface e entrada dos dados |
 | `funcoes_simplex.py` | Montagem dos quadros, pivoteamento e métodos |
+| `tests/` | Comparação com o SciPy e teste da tela |
 | `.devcontainer/` | Ambiente de desenvolvimento em contêiner |
+
+## Testes
+
+Os resultados são comparados com os do SciPy em 6.000 resoluções de problemas aleatórios: com solução ótima, infactíveis e ilimitados.
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+python -m unittest discover -s tests -v
+```
 
 ## Limitações
 
-- O método Big M tem um erro conhecido em minimização: problemas viáveis com restrições `≥` ou `=` costumam ser informados como infactíveis. Em maximização, o erro ocorre em alguns casos. Confira esses resultados por outro meio.
-- No Big M, restrições com lado direito negativo não são normalizadas e podem gerar resultado incorreto.
+- As variáveis de decisão são sempre maiores ou iguais a zero.
+- O cálculo usa ponto flutuante e exibe duas casas decimais.
 
 Problemas podem ser relatados nas [Issues](https://github.com/Edy-py/PlataformaSimplex/issues).
 
