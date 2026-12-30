@@ -1,89 +1,59 @@
-# 🧮 PlataformaSimplex
+# Plataforma Simplex
 
-Uma ferramenta web interativa e educativa para resolver problemas de Programação Linear (PL). Projetada para estudantes e profissionais, a plataforma resolve desde problemas simples até casos complexos com restrições mistas, mostrando todo o passo a passo do algoritmo.
+Aplicação web que resolve problemas de Programação Linear e mostra cada quadro do método Simplex. Destina-se a estudantes que querem acompanhar o cálculo, e não apenas ver o resultado.
 
----
+**Acesso:** [abrir a Plataforma Simplex](https://plataformasimplex-b6tyannbyswusrqgypdul3.streamlit.app/)
 
-## 🚀 Acesse Agora
+## O que faz
 
-A aplicação está rodando na nuvem e pronta para uso. Não é necessário instalar nada!
+- Maximiza ou minimiza funções com até 20 variáveis e 20 restrições.
+- Resolve por Primal Simplex, Dual Simplex ou Big M.
+- No modo automático, aceita restrições `≤`, `≥` e `=` e escolhe o método.
+- Exibe os quadros das iterações e a variável que entra e a que sai da base.
+- Mostra o valor de Z e das variáveis de decisão.
+- Avisa quando identifica solução ilimitada ou infactível.
 
-### 👉 [Clique aqui para acessar a Plataforma Simplex](https://plataformasimplex-b6tyannbyswusrqgypdul3.streamlit.app/)
+## Como funciona
 
----
+No modo automático, a escolha segue estas regras:
 
-## 📖 Guia de Uso
+1. Se houver igualdade, usa Big M.
+2. Se todas as restrições forem `≤` com lado direito não negativo, usa Primal Simplex.
+3. Se, após converter `≥` em `≤`, houver lado direito negativo e a linha de Z atender ao critério de otimalidade do código, usa Dual Simplex.
+4. Nos demais casos, usa Big M.
 
-A plataforma foi desenhada para ser intuitiva. Siga os passos abaixo para resolver seu problema:
+Nos modos manuais, todas as restrições são tratadas como `≤`.
 
-### 1. Configuração Inicial (Barra Lateral)
-No menu à esquerda, defina as bases do seu problema:
-* **Método:**
-    * **Automático:** A opção mais poderosa. O sistema analisa suas restrições e escolhe sozinho entre *Primal*, *Dual* ou *Big M*. Permite usar $\le$, $\ge$ e $=$.
-    * **Primal Simplex:** Para problemas na forma padrão (apenas restrições $\le$ e RHS positivo).
-    * **Dual Simplex:** Para problemas onde a solução inicial é "otimista" mas infactível (ex: restrições $\ge$ convertidas).
-* **Modo de Otimização:** Escolha se deseja **Maximizar** (lucro, produção) ou **Minimizar** (custo, tempo).
-* **Dimensões:** Defina quantas **variáveis de decisão** ($x$) e quantas **restrições** o problema possui.
+## Tecnologias
 
-### 2. Inserindo os Dados
-Após configurar, preencha os campos que aparecem na tela principal:
+Python, Streamlit, NumPy, pandas
 
-* **Função Objetivo (Z):** Digite os coeficientes que acompanham cada variável na função que você quer otimizar.
-* **Restrições:**
-    * Se estiver no **Modo Automático**, você verá uma caixa de seleção para cada linha. Você pode misturar restrições do tipo Menor ou Igual ($\le$), Maior ou Igual ($\ge$) e Igualdade ($=$).
-    * Digite os coeficientes das variáveis e o termo independente (RHS - *Right Hand Side*).
+## Como executar
 
-### 3. Interpretando os Resultados
-Ao clicar em **"🚀 Resolver"**, a mágica acontece:
+```bash
+git clone https://github.com/Edy-py/PlataformaSimplex.git
+cd PlataformaSimplex
+pip install streamlit numpy pandas
+streamlit run plataformaSimplex.py
+```
 
-* **Passo a Passo:** A plataforma exibe cada quadro (*tableau*) gerado pelo algoritmo. Você pode ver quem entra na base, quem sai e como os valores mudam a cada iteração.
-* **Diagnóstico Automático:** O sistema avisa qual método foi escolhido (ex: *"Igualdades detectadas: Usando Método Big M"*).
-* **Quadro Final:** Um resumo elegante mostrando:
-    * O valor ótimo de **Z**.
-    * Os valores finais das variáveis de decisão ($x_1, x_2, ...$).
-    * Variáveis de folga ou excesso resultantes.
+## Estrutura
 
----
+| Arquivo ou pasta | Conteúdo |
+|---|---|
+| `plataformaSimplex.py` | Interface e entrada dos dados |
+| `funcoes_simplex.py` | Montagem dos quadros, pivoteamento e métodos |
+| `.devcontainer/` | Ambiente de desenvolvimento em contêiner |
 
-## ✨ Funcionalidades Detalhadas
+## Limitações
 
-A Plataforma Simplex é completa e suporta:
+- O método Big M tem um erro conhecido em minimização: problemas viáveis com restrições `≥` ou `=` costumam ser informados como infactíveis. Em maximização, o erro ocorre em alguns casos. Confira esses resultados por outro meio.
+- No Big M, restrições com lado direito negativo não são normalizadas e podem gerar resultado incorreto.
 
-### 🤖 Modo Automático Inteligente
-Não sabe qual método usar? O modo automático analisa a estrutura matemática do seu problema:
-1.  Verifica se há igualdades ou restrições de "maior que".
-2.  Normaliza o problema.
-3.  Decide se usa **Primal**, **Dual** ou o **Método Big M** (Grande M).
+Problemas podem ser relatados nas [Issues](https://github.com/Edy-py/PlataformaSimplex/issues).
 
-### 📐 Método Big M (Grande M)
-Implementação robusta para lidar com problemas difíceis que não possuem uma solução inicial óbvia (como aqueles com restrições $=$ ou $\ge$). O sistema adiciona automaticamente variáveis artificiais e aplica penalidades para encontrar a solução real.
+## Autor
 
-### 🔄 Dual Simplex
-Capaz de resolver problemas onde a função objetivo satisfaz a condição de otimalidade, mas as restrições são violadas (RHS negativo). Essencial para análises de sensibilidade e problemas de minimização convertidos.
+**Edílson Alves da Silva**, Ciência da Computação, Universidade Federal de Catalão (UFCAT).
 
-### 📊 Visualização Didática
-Perfeito para estudantes! Diferente de solucionadores "caixa preta" (como o Excel Solver), aqui você vê a matemática acontecendo quadro a quadro.
-
----
-
-## 🛠️ Tecnologias
-
-* **Front-end:** Streamlit (Interface limpa e responsiva).
-* **Back-end:** Python puro.
-* **Matemática:** NumPy (Álgebra linear e manipulação de matrizes) e Pandas (Estruturação dos quadros).
-
----
-
-## 🐛 Contato e Suporte
-
-Encontrou um bug nos cálculos ou tem uma sugestão?
-
-1.  **(Preferencial) GitHub Issues:** Abra uma **[Issue](https://github.com/Edy-py/PlataformaSimplex/issues)** detalhando o problema (inclua os valores usados).
-2.  **(E-mail):** Para contato profissional: **edilsonalvesprofissional@gmail.com**
-
-## 🧠 Nota sobre o Desenvolvimento
-
-> Uma parte significativa da interface de usuário (front-end) desta aplicação foi desenvolvida com o auxílio de ferramentas de Inteligência Artificial. Os componentes gerados pela IA foram rigorosamente revisados, ajustados e a lógica matemática (back-end) foi integrada e validada manualmente por mim (**Edy**) para garantir precisão nos resultados.
-
----
-Desenvolvido por **Edy** 🧠
+Parte significativa da interface foi desenvolvida com auxílio de ferramentas de Inteligência Artificial, com revisão, ajuste e integração da lógica matemática feitos pelo autor.
